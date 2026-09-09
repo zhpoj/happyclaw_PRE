@@ -1,0 +1,17 @@
+[project]
+name = "happyclaw-backend"
+version = "0.1.0"
+description = "HappyClaw 后端主服务：认证鉴权、产品模型、Provider 系统、消息路由、Web API、IM 渠道接入"
+requires-python = ">=3.11"
+dependencies = [
+    "happyclaw-shared",
+    "sqlalchemy[asyncio]>=2.0",
+    "aiosqlite>=0.20",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["backend"]

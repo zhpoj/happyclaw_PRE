@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+
+# 工具链缓存
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+
+# 运行时数据
+data/*
+!data/.gitkeep
+!data/**/.gitkeep
+.env
+*.db
+*.sqlite3
+
+# 密钥
+data/keys/*
+
+# 前端
+node_modules/
+web/frontend/dist/
+web/frontend/.vite/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,36 @@
+[project]
+name = "happyclaw"
+version = "0.1.0"
+description = "HappyClaw 单体仓库：后端主服务（backend）、Agent Runner（agent_runner）、Web（web）"
+requires-python = ">=3.11"
+# 根项目是 virtual root（不打包自身），只用来聚合工作区成员，
+# 让一次 `uv sync` 就能把三个端以 editable 方式装进同一个 .venv
+dependencies = [
+    "happyclaw-backend",
+    "happyclaw-agent-runner",
+    "happyclaw-web",
+]
+
+[tool.uv.workspace]
+members = ["backend", "agent_runner", "web", "shared"]
+
+# 工作区内部包互相引用时，一律解析到本地源码，不走 PyPI
+[tool.uv.sources]
+happyclaw-backend = { workspace = true }
+happyclaw-agent-runner = { workspace = true }
+happyclaw-web = { workspace = true }
+happyclaw-shared = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+]
+
+[tool.pytest.ini_options]
+# async def 的测试函数自动被收集执行，无需逐个打 @pytest.mark.asyncio
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["backend/tests", "agent_runner/tests", "shared/tests", "web/tests"]
+addopts = "-ra --strict-markers"
+filterwarnings = ["ignore::DeprecationWarning"]
